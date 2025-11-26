@@ -1,8 +1,8 @@
 #include <WiFi.h>
 
 // ================== KONFIGURASI WIFI ==================
-const char* ssid     = "GEDUNG B - WPA";       // ganti
-const char* password = "123123123";  // ganti
+const char* ssid     = "GEDUNG B - WPA";       
+const char* password = "123123123"; 
 
 // ================== KONFIGURASI SENSOR HUJAN ==================
 #define RAIN_AO 34     // AO sensor hujan
@@ -13,7 +13,7 @@ const char* password = "123123123";  // ganti
 
 // ================== TIMER ==================
 unsigned long lastTime = 0;
-unsigned long timerDelay = 2000; // 2 detik
+unsigned long timerDelay = 2000;
 
 void setup() {
   Serial.begin(9600);
@@ -49,12 +49,12 @@ void loop() {
     lastTime = millis();
 
     // ====== BACA SENSOR HUJAN ======
-    int rainRaw = analogRead(RAIN_AO);                // 0–4095
-    int rainPercent = map(rainRaw, 4095, 0, 0, 100);  // 0 kering, 100 basah
-    int rainDigital = digitalRead(RAIN_DO);           // 0 atau 1
+    int rainRaw = analogRead(RAIN_AO);                
+    int rainPercent = map(rainRaw, 4095, 0, 0, 100); 
+    int rainDigital = digitalRead(RAIN_DO);           
 
     // ====== BACA SENSOR CAHAYA ======
-    int lightDigital = digitalRead(LIGHT_DO);         // 0 atau 1
+    int lightDigital = digitalRead(LIGHT_DO);         
 
     Serial.println("===== DATA SENSOR =====");
 
